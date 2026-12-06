@@ -1,40 +1,58 @@
-# EduSpace UED
+# EduSpace UED MVC
 
-Website quản lý học tập dành cho sinh viên Trường Đại học Sư phạm - Đại học Đà Nẵng.
+Website quản lý học tập cho sinh viên UED được tái cấu trúc theo mô hình MVC và có cấu hình triển khai Render.
 
 ## Công nghệ
 
-- HTML5
-- CSS3
-- JavaScript ES6+
-- PostgreSQL trên Supabase
-- Supabase Auth và Row Level Security
+- View: HTML5, CSS3, JavaScript ES Modules.
+- Controller: JavaScript ES6+.
+- Model: JavaScript, Supabase Auth, REST API.
+- Cơ sở dữ liệu: PostgreSQL trên Supabase, Row Level Security.
+- Cloud: Node.js/Express trên Render, tự động deploy từ GitHub.
 
-## Chức năng
+## Chạy cục bộ
 
-- Đăng ký, đăng nhập, duy trì phiên và đăng xuất bằng Supabase Auth.
-- Dashboard tổng quan học tập.
-- Môn học, nhiệm vụ, lịch, nhóm học tập và kết quả.
-- Hồ sơ sinh viên với 38 ngành đào tạo UED.
-- Giao diện responsive cho máy tính và điện thoại.
+```bash
+npm install
+npm start
+```
 
-## Chạy dự án
+Mở `http://localhost:3000`. Endpoint kiểm tra: `http://localhost:3000/health`.
 
-1. Tải hoặc clone repository.
-2. Mở thư mục bằng Visual Studio Code.
-3. Chạy `index.html` bằng Live Server.
+## Cấu trúc MVC
 
-Không nên mở bằng `file://` khi kiểm thử Supabase.
+```text
+public/                 View tĩnh và CSS
+src/views/              Hàm render giao diện
+src/controllers/        Điều phối sự kiện và nghiệp vụ
+src/models/             Dữ liệu, Auth và REST API
+src/config/             Cấu hình dùng chung
+database/               PostgreSQL schema và RLS
+tests/                  Kiểm thử tự động
+docs/                   Phân công, quy trình GitHub, báo cáo, deploy
+members/                Hồ sơ bàn giao của từng thành viên
+server.js               Web server cho Render
+render.yaml             Blueprint Render
+```
 
-## Cấu hình Supabase
+## Nhóm và ownership
 
-1. Mở Supabase Dashboard.
-2. Chạy nội dung `supabase-schema.sql` trong SQL Editor.
-3. Bật Email provider trong Authentication.
-4. Khi triển khai, cấu hình Site URL và Redirect URLs theo tên miền HTTPS.
+| Thành viên | Phần sở hữu |
+|---|---|
+| Nguyên | Trưởng nhóm, tích hợp, `src/app.js`, `src/config`, tài liệu tổng hợp |
+| Trung | `src/controllers` |
+| Hảo | `src/models`, `database` |
+| Thuỷ | `public`, `src/views` |
+| Long | `server.js`, `package.json`, `render.yaml`, `tests`, deploy |
 
-Publishable key được phép dùng ở frontend. Không đưa `service_role key`, mật khẩu hoặc file `.env` lên GitHub.
+Không sửa trực tiếp thư mục của thành viên khác. Chi tiết xem `docs/GIT_WORKFLOW.md`.
 
-## Phạm vi hiện tại
+## Trạng thái sản phẩm
 
-Luồng xác thực dùng Supabase Auth. Dữ liệu môn học, lịch, nhóm và điểm hiện chủ yếu là dữ liệu minh họa trong frontend; các bảng nghiệp vụ sẽ được bổ sung trong giai đoạn tiếp theo.
+Supabase Auth chạy thật. Các dữ liệu môn, lịch, nhóm và điểm vẫn chủ yếu là prototype; schema mở rộng đã được chuẩn bị cho giai đoạn kết nối dữ liệu.
+
+## Tài liệu chính thức
+
+- Render Node/Express: https://render.com/docs/deploy-node-express-app
+- Render Blueprint: https://render.com/docs/blueprint-spec
+- Supabase RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
