@@ -1,0 +1,18 @@
+{
+  "name": "eduspace-ued-mvc",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website quản lý học tập UED tổ chức theo MVC",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/app.js && node --check src/controllers/auth.controller.js && node --check src/controllers/dashboard.controller.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
